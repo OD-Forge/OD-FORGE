@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gizlilik Politikası · OD Forge</title>
+<meta name="description" content="OD Forge uygulamaları ve web sitesi için sade dille gizlilik politikası. Hesap yok, reklam ve izleme yok, verilerin bilgisayarında kalır.">
+<meta name="theme-color" content="#05060C">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200..600&family=Inter:wght@300..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@property --c1{syntax:'<color>';inherits:true;initial-value:#1E2A6E}
+@property --c2{syntax:'<color>';inherits:true;initial-value:#101A44}
+@property --c3{syntax:'<color>';inherits:true;initial-value:#2C5FC0}
+@property --tint{syntax:'<color>';inherits:true;initial-value:#B9D4FF}
+:root{--base:#05060C;--ink:#F4F2FA;--mute:rgba(244,242,250,.68);--dim:rgba(244,242,250,.42);--ok:#5CE29A;
+  --c1:#1E2A6E;--c2:#101A44;--c3:#2C5FC0;--tint:#B9D4FF;
+  --ff-d:"Outfit",system-ui,sans-serif;--ff:"Inter",system-ui,sans-serif;--ff-m:"JetBrains Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.7,.1,1);--gut:clamp(16px,4vw,64px)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--base);color:var(--ink);font-family:var(--ff);font-size:16px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--c3);color:#fff}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
+.mono{font-family:var(--ff-m);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.disp{font-family:var(--ff-d);font-weight:300;letter-spacing:-.035em;line-height:1.02}
+
+/* background (same as home) */
+.stage{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--base)}
+.stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 120% 90% at 50% 40%,transparent 45%,rgba(3,4,9,.85))}
+.aur{position:absolute;left:-12%;right:-12%;top:-38vh;height:100vh;filter:blur(70px);opacity:.85;
+  background:radial-gradient(38% 52% at 26% 56%,color-mix(in srgb,var(--c3) 88%,transparent),transparent 70%),radial-gradient(40% 50% at 72% 44%,var(--c1),transparent 70%),radial-gradient(26% 34% at 50% 76%,color-mix(in srgb,var(--tint) 22%,transparent),transparent 70%);
+  animation:aur 28s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translateX(5%) scale(1.1)}}
+.aur2{position:absolute;left:-10%;right:-10%;bottom:-48vh;height:80vh;filter:blur(90px);opacity:.7;background:radial-gradient(46% 56% at 50% 50%,var(--c2),transparent 72%)}
+.glines{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:84px 84px;background-position:center top;
+  -webkit-mask-image:radial-gradient(ellipse 75% 60% at 50% 0%,#000 5%,transparent 72%);mask-image:radial-gradient(ellipse 75% 60% at 50% 0%,#000 5%,transparent 72%)}
+main,footer{position:relative;z-index:1}
+
+/* header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:50}
+.hdr::before{content:"";position:absolute;inset:0;background:rgba(9,10,22,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06);opacity:0;transition:opacity .4s}
+.hdr.solid::before{opacity:1}
+.hdr .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;height:72px;max-width:1400px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--ff-d);font-weight:500;font-size:18px}
+.brand img{width:46px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+.hdr-r{display:flex;align-items:center;gap:10px}
+.lang{font-family:var(--ff-m);font-size:11.5px;letter-spacing:.1em;height:38px;padding:0 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16);color:var(--mute);background:rgba(10,11,26,.3)}
+.lang:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:500;background:#F4EBDD;color:#14121F;transition:transform .35s var(--ease),box-shadow .35s}
+.pill:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(244,235,221,.45)}
+.pill svg{width:16px;height:16px}
+.pill.ghost{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid rgba(255,255,255,.16)}
+.pill.ghost:hover{background:rgba(255,255,255,.14);box-shadow:none}
+
+/* hero */
+.hero{padding:clamp(120px,17vh,170px) 0 70px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(44px,5.6vw,84px);margin:16px 0 20px}
+.hero h1 .l2{color:transparent;background:linear-gradient(100deg,#fff 10%,var(--tint) 60%,#9FB8FF);-webkit-background-clip:text;background-clip:text;padding-bottom:.06em;display:inline-block}
+.hero .sub{color:var(--mute);font-size:clamp(16px,1.25vw,19px);max-width:520px;margin:0}
+.upd{margin-top:24px}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mute);transition:color .3s}
+.back:hover{color:var(--ink)}
+.back svg{width:16px;height:16px}
+
+/* shield (from the Real Time Game Translator site) */
+.shield{position:relative;aspect-ratio:1;max-width:420px;width:100%;justify-self:center;transition:transform .3s ease-out}
+.shield svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring{fill:none;stroke:color-mix(in srgb,var(--tint) 30%,transparent);stroke-width:1}
+.ring.d{stroke-dasharray:3 7;animation:spin 40s linear infinite;transform-origin:200px 200px}
+.ring.d2{stroke-dasharray:1 12;animation:spin 26s linear infinite reverse;transform-origin:200px 200px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sh-body{fill:url(#shg);stroke:url(#she);stroke-width:2}
+.sh-glow{filter:blur(30px);opacity:.55}
+.lock{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.orbp{fill:var(--tint)}
+.scan{fill:url(#scg);opacity:.6;animation:scan 3.2s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:translateY(-70px)}50%{transform:translateY(70px)}}
+.draw{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:draw 1.6s .4s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap;
+  background:rgba(12,15,22,.85);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 30px -10px rgba(0,0,0,.8);animation:float 6s ease-in-out infinite}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.chip:nth-of-type(1){top:8%;left:-4%}.chip:nth-of-type(2){top:22%;right:-6%;animation-delay:-1.5s}
+.chip:nth-of-type(3){bottom:20%;left:-8%;animation-delay:-3s}.chip:nth-of-type(4){bottom:6%;right:-2%;animation-delay:-4.5s}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* at a glance */
+.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:90px}
+.gc{position:relative;padding:22px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .45s var(--ease),border-color .35s}
+.gc:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.24)}
+.gc .ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);margin-bottom:18px}
+.gc .ic svg{width:20px;height:20px;color:var(--tint)}
+.gc b{display:block;font-family:var(--ff-d);font-weight:400;font-size:20px;letter-spacing:-.01em;margin-bottom:6px}
+.gc p{margin:0;color:var(--mute);font-size:14px;line-height:1.55}
+
+/* policy body */
+.body{display:grid;grid-template-columns:240px minmax(0,1fr);gap:60px;align-items:start;padding-bottom:100px}
+.toc{position:sticky;top:110px}
+.toc .mono{display:block;margin-bottom:14px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;border-left:1px solid rgba(255,255,255,.1)}
+.toc a{display:block;padding:7px 0 7px 16px;margin-left:-1px;border-left:1px solid transparent;font-size:14px;color:var(--dim);transition:color .3s,border-color .3s}
+.toc a:hover{color:var(--mute)}
+.toc a.on{color:var(--ink);border-left-color:var(--tint)}
+.ps{position:relative;padding:36px 0 40px}
+.ps::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;transform-origin:left;transform:scaleX(var(--sx,1));
+  background:linear-gradient(90deg,color-mix(in srgb,var(--tint) 70%,transparent),transparent 80%);box-shadow:0 0 18px color-mix(in srgb,var(--tint) 30%,transparent)}
+.ps .n{font-family:var(--ff-m);font-size:12px;color:var(--tint);letter-spacing:.12em}
+.ps h2{font-family:var(--ff-d);font-weight:400;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.02em;margin:8px 0 14px;line-height:1.15}
+.ps p{margin:0 0 12px;color:var(--mute);max-width:720px}
+.ps ul{margin:6px 0 12px;padding:0;list-style:none;display:grid;gap:9px;max-width:720px}
+.ps li{position:relative;padding-left:22px;color:var(--mute)}
+.ps li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;border:1px solid var(--tint);background:color-mix(in srgb,var(--tint) 25%,transparent)}
+.ps li b,.ps p b{color:var(--ink);font-weight:600}
+.ps a.lk{color:var(--ink);border-bottom:1px solid rgba(255,255,255,.3)}
+.ps a.lk:hover{border-color:var(--ink)}
+.contact{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:20px;padding:28px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.12)}
+.contact h3{font-family:var(--ff-d);font-weight:400;font-size:26px;margin:0 0 4px}
+.contact p{margin:0;color:var(--mute)}
+
+footer{border-top:1px solid rgba(255,255,255,.12);background:rgba(10,11,26,.4);backdrop-filter:blur(10px)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding-top:22px;padding-bottom:24px;font-size:13.5px;color:var(--mute);max-width:1400px}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+footer a:hover{color:var(--ink)}
+
+/* page transition */
+.pt{position:fixed;inset:0;z-index:200;pointer-events:none;background:#05060C;opacity:1;transition:opacity .55s ease;display:flex;align-items:center;justify-content:center}
+.pt img{width:90px;opacity:.9}
+.pt.off{opacity:0}
+.pt.on{opacity:1;pointer-events:auto}
+
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:1fr}
+  .shield{max-width:340px;order:-1}
+  .glance{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .body{grid-template-columns:1fr;gap:0}
+  .toc{display:none}
+}
+@media (max-width:560px){
+  .glance{grid-template-columns:1fr}
+  .shield{max-width:280px}
+  .chip{font-size:11.5px}.chip:nth-of-type(1){left:0}.chip:nth-of-type(3){left:0}.chip:nth-of-type(2),.chip:nth-of-type(4){right:0}
+  .hdr .pill{height:38px;padding:0 14px;font-size:13px;gap:7px}
+  .hdr .brand{font-size:0;gap:0}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="stage" aria-hidden="true"><div class="aur"></div><div class="aur2"></div><div class="glines"></div></div>
+<div class="pt" id="pt" aria-hidden="true"><img src="assets/odforge-3d-mark-sm.webp" alt=""></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="OD Forge"><img src="assets/odforge-3d-mark-sm.webp" alt="" width="46" height="27">OD Forge</a>
+    <div class="hdr-r">
+      <div class="ls" id="ls">
+        <button type="button" class="ls-btn" id="lsBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="lsPanel" aria-label="Site dili"><svg class="g" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z"/></svg><span class="ls-cur" id="lsCur">TR</span><svg class="c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="ls-backdrop" id="lsBack"></div>
+        <div class="ls-panel" id="lsPanel" role="dialog" aria-label="Site dili" data-lenis-prevent>
+          <div class="ls-top"><span class="ls-title" id="lsTitle">Site dili</span><span class="ls-count">22</span></div>
+          <input class="ls-search" id="lsSearch" type="search" placeholder="Dil ara" autocomplete="off" aria-label="Dil ara">
+          <div class="ls-grid" id="lsGrid" role="listbox"></div>
+        </div>
+      </div>
+      <a class="pill" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="back">OD Forge'a dön</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="h-text">
+      <div><span class="mono" data-i18n="eb">Gizlilik Politikası</span></div>
+      <h1 class="disp"><span data-i18n="h1a">Verilerin</span><br><span class="l2" data-i18n="h1b">sende kalır</span></h1>
+      <p class="sub" data-i18n="sub">OD Forge uygulamaları ve bu web sitesi için sade dille gizlilik politikası. Hesap istemiyoruz, reklam ve izleme kullanmıyoruz; dosyaların ve kayıtların kendi bilgisayarında işlenir.</p>
+      <div class="upd mono" data-i18n="upd">Son güncelleme: Kasım 2026</div>
+    </div>
+    <div class="shield" id="shield" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs>
+          <linearGradient id="shg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2540"/><stop offset="1" stop-color="#0B1020"/></linearGradient>
+          <linearGradient id="she" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9CC2FF"/><stop offset=".5" stop-color="#4A8EFF"/><stop offset="1" stop-color="#F08A4B"/></linearGradient>
+          <linearGradient id="scg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CC2FF" stop-opacity="0"/><stop offset=".5" stop-color="#9CC2FF" stop-opacity=".5"/><stop offset="1" stop-color="#9CC2FF" stop-opacity="0"/></linearGradient>
+          <clipPath id="shc"><path d="M200 70 L300 108 V200 C300 262 258 306 200 330 C142 306 100 262 100 200 V108 Z"/></clipPath>
+        </defs>
+        <circle class="ring" cx="200" cy="200" r="180"/>
+        <circle class="ring d" cx="200" cy="200" r="155"/>
+        <circle class="ring d2" cx="200" cy="200" r="128"/>
+        <g style="transform-origin:200px 200px;animation:spin 14s linear infinite"><circle class="orbp" cx="200" cy="20" r="4"/></g>
+        <g style="transform-origin:200px 200px;animation:spin 22s linear infinite reverse"><circle cx="355" cy="200" r="3" fill="#5CE29A"/></g>
+        <path class="sh-glow" d="M200 70 L300 108 V200 C300 262 258 306 200 330 C142 306 100 262 100 200 V108 Z" fill="#4A8EFF"/>
+        <path class="sh-body draw" style="--l:760" d="M200 70 L300 108 V200 C300 262 258 306 200 330 C142 306 100 262 100 200 V108 Z"/>
+        <g clip-path="url(#shc)"><rect class="scan" x="90" y="170" width="220" height="40"/></g>
+        <g><rect class="lock draw" style="--l:300" x="164" y="186" width="72" height="58" rx="10"/><path class="lock draw" style="--l:140" d="M178 186 V168 a22 22 0 0 1 44 0 V186"/><circle cx="200" cy="212" r="6" fill="#fff"/><path class="lock" d="M200 218 v10"/></g>
+      </svg>
+      <span class="chip"><i></i><span data-i18n="c1">Hesap yok</span></span>
+      <span class="chip"><i></i><span data-i18n="c2">Reklam ve izleme yok</span></span>
+      <span class="chip"><i></i><span data-i18n="c3">Dosyalar bilgisayarında</span></span>
+      <span class="chip"><i></i><span data-i18n="c4">Yerel yapay zekâ</span></span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="mono" style="margin-bottom:16px" data-i18n="gl">Kısaca</div>
+  <div class="glance">
+    <div class="gc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6M3 3l18 18"/></svg></div><b data-i18n="g1h">Hesap gerekmez</b><p data-i18n="g1p">Uygulamalarımızı kullanmak için kayıt olman ya da giriş yapman gerekmez.</p></div>
+    <div class="gc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><b data-i18n="g2h">Bilgisayarında kalır</b><p data-i18n="g2p">Belgelerin, kitapların, ekran görüntülerin ve kayıtların cihazında saklanır ve işlenir.</p></div>
+    <div class="gc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><b data-i18n="g3h">Reklam ve izleme yok</b><p data-i18n="g3p">Uygulamalarda reklam, analiz ya da takip aracı bulunmaz. Verini satmayız.</p></div>
+    <div class="gc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></div><b data-i18n="g4h">Kontrol sende</b><p data-i18n="g4p">Çevrimiçi bir servis kullanıp kullanmamayı sen seçersin; verilerini istediğin zaman silebilirsin.</p></div>
+  </div>
+
+  <div class="body">
+    <nav class="toc" aria-label="İçindekiler"><span class="mono" data-i18n="toc">Bu sayfada</span><ol id="toc"></ol></nav>
+    <div class="secs" id="secs">
+      <section class="ps" id="kapsam"><span class="n">01</span><h2 data-i18n="s1h">Kapsam</h2>
+        <p data-i18n-html="s1p">Bu politika OD Forge tarafından geliştirilen Windows uygulamaları (<b>DocLantern</b>, <b>Novel &amp; Manga Translator</b>, <b>Real Time Game Translator</b> ve <b>Nexora</b>) ile bu web sitesi için geçerlidir. Bazı uygulamaların kendi sitesinde, o uygulamaya özel daha ayrıntılı bir gizlilik sayfası bulunur; ikisi arasında fark olursa uygulamaya özel sayfa geçerlidir.</p></section>
+      <section class="ps" id="veriler"><span class="n">02</span><h2 data-i18n="s2h">Hangi verileri topluyoruz</h2>
+        <p data-i18n="s2p">Kısa cevap: kişisel verilerini toplamıyoruz.</p>
+        <ul><li data-i18n-html="s2l1"><b>Hesap yok.</b> Uygulamalarımız ad, e-posta ya da telefon numarası istemez.</li><li data-i18n-html="s2l2"><b>Analiz ve izleme yok.</b> Uygulamalarda kullanım istatistiği toplayan, reklam gösteren ya da seni takip eden araçlar bulunmaz.</li><li data-i18n-html="s2l3"><b>Dosyaların bize gelmez.</b> Açtığın belgeler, kitaplar, mangalar, ekran görüntüleri ve finans kayıtları sunucularımıza gönderilmez; zaten böyle bir sunucumuz yok.</li></ul></section>
+      <section class="ps" id="yerel"><span class="n">03</span><h2 data-i18n="s3h">Bilgisayarında işlenen veriler</h2>
+        <p data-i18n="s3p">Uygulamalarımız çalışmak için ihtiyaç duyduğu bilgileri yalnızca senin cihazında saklar:</p>
+        <ul><li data-i18n-html="s3l1"><b>DocLantern:</b> belgelerin, notların ve sohbet geçmişin bilgisayarındaki uygulama klasöründe tutulur. Yerel yapay zekâ modu internetsiz çalışır.</li><li data-i18n-html="s3l2"><b>Novel &amp; Manga Translator:</b> kütüphanen, çevirilerin ve okuma ilerlemen cihazında kalır. Çevrimdışı çeviri motoru internet bağlantısı gerektirmez.</li><li data-i18n-html="s3l3"><b>Real Time Game Translator:</b> ekran okuma (OCR) bilgisayarında yapılır. Ekran görüntüleri kaydedilmez ve hiçbir yere gönderilmez.</li><li data-i18n-html="s3l4"><b>Nexora:</b> gelir, gider, kira ve portföy kayıtların tek bir yerel veritabanı dosyasında saklanır. Yedekleri sen oluşturur ve sen saklarsın.</li></ul></section>
+      <section class="ps" id="servisler"><span class="n">04</span><h2 data-i18n="s4h">İsteğe bağlı çevrimiçi servisler</h2>
+        <p data-i18n="s4p">Bazı özellikler, yalnızca sen açtığında üçüncü taraf bir servise bağlanır. Bu durumda yalnızca o işlem için gereken veri ilgili sağlayıcıya gider ve o sağlayıcının gizlilik politikası geçerli olur:</p>
+        <ul><li data-i18n-html="s4l1"><b>Çevrimiçi çeviri motorları:</b> çevrimiçi bir motor seçersen çevrilecek metin o servise gönderilir. Yerel motorları seçersen hiçbir metin bilgisayarından çıkmaz.</li><li data-i18n-html="s4l2"><b>Nexora bağlantıları:</b> Microsoft Partner Center eşitlemesi kendi hesap bilgilerinle doğrudan Microsoft'a bağlanır; piyasa fiyatları herkese açık kaynaklardan çekilir. Bu bilgiler bize gelmez.</li><li data-i18n-html="s4l3"><b>Güncellemeler:</b> uygulamalar Microsoft Store üzerinden kurulur ve güncellenir.</li></ul></section>
+      <section class="ps" id="odeme"><span class="n">05</span><h2 data-i18n="s5h">Satın almalar</h2>
+        <p data-i18n="s5p">Pro özellikler Microsoft Store üzerinden satın alınır. Ödeme Microsoft tarafından işlenir; kart ya da ödeme bilgilerini görmeyiz ve saklamayız. Microsoft bize yalnızca satın alma ve indirme sayıları gibi toplu, kimliği belirlenemeyen raporlar sunar.</p></section>
+      <section class="ps" id="site"><span class="n">06</span><h2 data-i18n="s6h">Bu web sitesi</h2>
+        <p data-i18n="s6p">Bu site çerez kullanmaz ve analiz aracı içermez. Seçtiğin dil, bir sonraki ziyaretinde hatırlanması için yalnızca tarayıcında saklanır. Yazı tipleri Google Fonts'tan, animasyon kütüphaneleri herkese açık içerik ağlarından (CDN) yüklenir; bu servisler sayfayı sunarken standart bağlantı bilgilerini (ör. IP adresi) görebilir.</p></section>
+      <section class="ps" id="cocuklar"><span class="n">07</span><h2 data-i18n="s7h">Çocukların gizliliği</h2>
+        <p data-i18n="s7p">Uygulamalarımız kişisel veri toplamadığı için çocuklardan da bilerek veri toplamayız.</p></section>
+      <section class="ps" id="haklar"><span class="n">08</span><h2 data-i18n="s8h">Verilerini silmek</h2>
+        <p data-i18n="s8p">Verilerin senin cihazında olduğu için kontrol tamamen sende. Uygulama içinden kayıtlarını silebilir ya da uygulamayı Windows ayarlarından kaldırarak tüm yerel verileri temizleyebilirsin. Bir sorun yaşarsan bize yaz, yardımcı olalım.</p></section>
+      <section class="ps" id="degisiklik"><span class="n">09</span><h2 data-i18n="s9h">Değişiklikler</h2>
+        <p data-i18n="s9p">Bu politikayı uygulamalarımız geliştikçe güncelleyebiliriz. Önemli bir değişiklik olduğunda bu sayfadaki tarihi güncelleriz.</p></section>
+      <section class="ps" id="iletisim"><span class="n">10</span><h2 data-i18n="s10h">İletişim</h2>
+        <p data-i18n="s10p">Gizlilikle ilgili her soru için bize e-posta gönderebilirsin.</p>
+        <div class="contact"><div><h3 data-i18n="cth">Sorun mu var?</h3><p>odforge@hotmail.com</p></div><a class="pill" href="mailto:odforge@hotmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i18n="mail">E-posta gönder</span></a></div></section>
+    </div>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> OD Forge</span>
+    <nav><a href="index.html#apps" data-i18n="f_apps">Uygulamalar</a><a href="index.html#about" data-i18n="f_about">Hakkımızda</a><a href="index.html#contact" data-i18n="f_contact">İletişim</a><a href="https://www.youtube.com/@OD-Forge" target="_blank" rel="noopener">YouTube</a></nav>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/i18n-privacy.js"></script>
+<script src="assets/odf-lang.js"></script>
+<script>
+const I18N={tr:{},en:{
+  home:"Home",back:"Back to OD Forge",eb:"Privacy Policy",h1a:"Your data",h1b:"stays with you",
+  sub:"Plain-language privacy policy for OD Forge apps and this website. We don't ask for an account, we don't use ads or tracking, and your files and records are processed on your own computer.",
+  upd:"Last updated: November 2026",c1:"No account",c2:"No ads or tracking",c3:"Files stay on your PC",c4:"Local AI",
+  gl:"At a glance",g1h:"No account needed",g1p:"You don't need to sign up or log in to use our apps.",
+  g2h:"Stays on your PC",g2p:"Your documents, books, screenshots and records are stored and processed on your device.",
+  g3h:"No ads or tracking",g3p:"Our apps contain no ads, analytics or tracking tools. We don't sell your data.",
+  g4h:"You're in control",g4p:"You choose whether to use an online service, and you can delete your data at any time.",
+  toc:"On this page",
+  s1h:"Scope",s1p:"This policy applies to the Windows apps developed by OD Forge (<b>DocLantern</b>, <b>Novel &amp; Manga Translator</b>, <b>Real Time Game Translator</b> and <b>Nexora</b>) and to this website. Some apps also have a more detailed privacy page on their own site; if the two differ, the app-specific page applies.",
+  s2h:"What we collect",s2p:"Short answer: we don't collect your personal data.",
+  s2l1:"<b>No account.</b> Our apps don't ask for your name, email or phone number.",
+  s2l2:"<b>No analytics or tracking.</b> Our apps contain no tools that collect usage statistics, show ads or track you.",
+  s2l3:"<b>Your files never reach us.</b> The documents, books, manga, screenshots and financial records you open are not sent to our servers; we don't run any such servers.",
+  s3h:"Data processed on your computer",s3p:"Our apps keep the information they need to work only on your device:",
+  s3l1:"<b>DocLantern:</b> your documents, notes and chat history are kept in the app folder on your computer. Local AI mode works offline.",
+  s3l2:"<b>Novel &amp; Manga Translator:</b> your library, translations and reading progress stay on your device. The offline translation engine needs no internet connection.",
+  s3l3:"<b>Real Time Game Translator:</b> screen reading (OCR) runs on your computer. Screenshots are not saved or sent anywhere.",
+  s3l4:"<b>Nexora:</b> your income, expense, rent and portfolio records are stored in a single local database file. You create and keep the backups.",
+  s4h:"Optional online services",s4p:"Some features connect to a third-party service only when you turn them on. In that case only the data needed for that task goes to the provider, and that provider's privacy policy applies:",
+  s4l1:"<b>Online translation engines:</b> if you choose an online engine, the text to translate is sent to that service. If you choose a local engine, no text leaves your computer.",
+  s4l2:"<b>Nexora connections:</b> Microsoft Partner Center sync connects directly to Microsoft with your own credentials, and market prices come from public sources. None of this reaches us.",
+  s4l3:"<b>Updates:</b> apps are installed and updated through Microsoft Store.",
+  s5h:"Purchases",s5p:"Pro features are bought through Microsoft Store. Payment is handled by Microsoft; we never see or store your card or payment details. Microsoft only gives us aggregated, non-identifying reports such as purchase and download counts.",
+  s6h:"This website",s6p:"This site uses no cookies and no analytics. Your chosen language is stored only in your browser so it's remembered next time. Fonts load from Google Fonts and animation libraries from public content delivery networks (CDNs); these services can see standard connection details (such as your IP address) while serving the page.",
+  s7h:"Children's privacy",s7p:"Because our apps don't collect personal data, we don't knowingly collect data from children either.",
+  s8h:"Deleting your data",s8p:"Your data lives on your device, so you're fully in control. You can delete records inside the app, or uninstall the app from Windows settings to remove all local data. If you run into a problem, write to us and we'll help.",
+  s9h:"Changes",s9p:"We may update this policy as our apps evolve. When something important changes, we update the date on this page.",
+  s10h:"Contact",s10p:"For any privacy question you can email us.",cth:"Have a question?",mail:"Send email",
+  f_apps:"Apps",f_about:"About",f_contact:"Contact"
+}};
+(function(){
+  const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+  const root=document.documentElement;
+  $('#yr').textContent=new Date().getFullYear();
+  // table of contents
+  const secs=$$('.ps');$('#toc').innerHTML=secs.map(s=>`<li><a href="#${s.id}" data-i18n-ref="${s.querySelector('h2').dataset.i18n}">${s.querySelector('h2').textContent}</a></li>`).join('');
+  // i18n
+  $$('[data-i18n]').forEach(e=>{I18N.tr[e.dataset.i18n]??=e.textContent});
+  $$('[data-i18n-html]').forEach(e=>{I18N.tr[e.dataset.i18nHtml]??=e.innerHTML});
+  const XL=window.ODF_I18N||{};Object.keys(XL).forEach(k=>{I18N[k]=Object.assign({},I18N.en,XL[k])});
+  const LG=window.ODFLang;let lang=LG?LG.initial():'tr';if(!I18N[lang])lang='en';
+  let lsSync=()=>{};
+  function setLang(l){if(!I18N[l])l='en';lang=l;root.lang=l;if(LG)LG.prep(l);const rtl=l==='ar';
+    $$('[data-i18n]').forEach(e=>{const v=I18N[l][e.dataset.i18n];if(v!=null)e.textContent=v;rtl?e.dir='rtl':e.removeAttribute('dir')});
+    $$('[data-i18n-html]').forEach(e=>{const v=I18N[l][e.dataset.i18nHtml];if(v!=null)e.innerHTML=v;rtl?e.dir='rtl':e.removeAttribute('dir')});
+    $$('[data-i18n-ref]').forEach(e=>{const v=I18N[l][e.dataset.i18nRef];if(v!=null)e.textContent=v;rtl?e.dir='rtl':e.removeAttribute('dir')});
+    lsSync(l);document.title=I18N[l].eb+' · OD Forge';
+    if(window.ScrollTrigger)ScrollTrigger.refresh()}
+  if(LG)lsSync=LG.mount(setLang);setLang(lang);
+  // page transitions
+  const pt=$('#pt');requestAnimationFrame(()=>requestAnimationFrame(()=>pt.classList.add('off')));
+  addEventListener('pageshow',()=>{pt.classList.remove('on');pt.classList.add('off')});
+  $$('a[href^="index.html"]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();pt.classList.remove('off');pt.classList.add('on');setTimeout(()=>location.href=a.getAttribute('href'),450)}));
+  // header backdrop
+  const hdr=$('#hdr');const onS=()=>hdr.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+  // shield tilt
+  const sh=$('#shield');
+  if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches)addEventListener('pointermove',e=>{
+    const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;sh.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`});
+  // active toc item
+  const tocA=$$('#toc a');
+  const spy=()=>{let c=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)c=i});tocA.forEach((a,i)=>a.classList.toggle('on',i===c))};
+  addEventListener('scroll',spy,{passive:true});spy();
+
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!(window.gsap&&window.ScrollTrigger)||reduce)return;
+  gsap.registerPlugin(ScrollTrigger);
+  let lenis=null;
+  if(window.Lenis){lenis=new Lenis({lerp:.09,smoothWheel:true});window.__lenis=lenis;lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{offset:-90,duration:1.4}):t.scrollIntoView({behavior:'smooth'})}));
+  // intro, same blur reveal as the home page
+  gsap.timeline({defaults:{ease:'power3.out'}})
+    .from('.h-text > *',{y:30,opacity:0,filter:'blur(10px)',duration:1.1,stagger:.08},.55)
+    .from('#shield',{scale:.8,opacity:0,filter:'blur(16px)',duration:1.4},.5)
+    .from('.chip',{y:16,opacity:0,duration:.7,stagger:.12},1.3);
+  gsap.from('.gc',{y:50,opacity:0,filter:'blur(12px)',duration:1,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'.glance',start:'top 85%'}});
+  secs.forEach(s=>{
+    gsap.fromTo(s,{'--sx':0},{'--sx':1,ease:'none',scrollTrigger:{trigger:s,start:'top 92%',end:'top 55%',scrub:true}});
+    gsap.from(s.children,{y:34,opacity:0,filter:'blur(10px)',duration:.9,stagger:.07,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 82%'}});
+  });
+  // background tint shifts as you move through the policy
+  const TH=[['#1E2A6E','#101A44','#2C5FC0','#B9D4FF'],['#2A1A60','#121A46','#4A3AA8','#D6CCFF'],['#0B4560','#0E1E48','#178894','#A6EEF4'],['#5A3410','#1A1A40','#A8692A','#FFD59E'],['#0D5652','#13244E','#1E7A8A','#BDF4EC']];
+  let cur=-1;const th=i=>{if(i===cur)return;cur=i;const t=TH[i];gsap.to(root,{'--c1':t[0],'--c2':t[1],'--c3':t[2],'--tint':t[3],duration:1.1,ease:'power2.out',overwrite:'auto'})};
+  secs.forEach((s,i)=>ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 45%',onToggle:x=>x.isActive&&th(Math.floor(i/2)%TH.length)}));
+  ScrollTrigger.create({trigger:'.hero',start:'top top',end:'bottom 40%',onToggle:x=>x.isActive&&th(0)});
+  addEventListener('load',()=>ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
