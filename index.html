@@ -470,9 +470,8 @@ footer a:hover{color:var(--ink)}
 <style>
 @property --sr{syntax:'<length>';inherits:false;initial-value:0px}
 #splash{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:#05060C;
-  -webkit-mask:radial-gradient(circle at 50% 46%,transparent var(--sr),#000 calc(var(--sr) + 140px));mask:radial-gradient(circle at 50% 46%,transparent var(--sr),#000 calc(var(--sr) + 140px));
   transition:--sr 1.25s cubic-bezier(.7,0,.2,1)}
-#splash.open{--sr:160vmax}
+#splash.open{--sr:160vmax;-webkit-mask:radial-gradient(circle at 50% 46%,transparent var(--sr),#000 calc(var(--sr) + 140px));mask:radial-gradient(circle at 50% 46%,transparent var(--sr),#000 calc(var(--sr) + 140px))}
 html.sp-on,html.sp-on body{overflow:hidden}
 #splash .sp-bg{position:absolute;inset:0;opacity:0;animation:spFade 1.6s ease .05s forwards;
   background:radial-gradient(42% 38% at 50% 44%,rgba(70,80,170,.26),transparent 70%),radial-gradient(30% 26% at 46% 52%,rgba(150,80,40,.16),transparent 72%),radial-gradient(ellipse 120% 90% at 50% 45%,transparent 40%,rgba(0,0,0,.7))}
@@ -521,7 +520,7 @@ html.sp-on,html.sp-on body{overflow:hidden}
 <script>
 (function(){
   var el=document.getElementById('splash'),force=/[?&]splash=1/.test(location.search),seen=false;
-  try{seen=sessionStorage.getItem('odf-splash')==='1'}catch(e){}
+  try{var nt=(performance.getEntriesByType('navigation')[0]||{}).type;seen=nt!=='reload'&&/privacy\.html/.test(document.referrer)}catch(e){}
   if(seen&&!force){el.remove();return}
   var H=document.documentElement;H.classList.add('sp-on');
   var done,wait=new Promise(function(r){done=r});window.__splashDone=wait;
@@ -540,7 +539,6 @@ html.sp-on,html.sp-on body{overflow:hidden}
     if(shown<1)requestAnimationFrame(tick);else setTimeout(finish,260);
   })(t0);
   function finish(){
-    try{sessionStorage.setItem('odf-splash','1')}catch(e){}
     el.classList.add('out');
     setTimeout(function(){el.classList.add('open');H.classList.remove('sp-on');done();if(window.__lenis)window.__lenis.start()},160);
     setTimeout(function(){el.remove()},1700);
