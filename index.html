@@ -528,13 +528,9 @@ html.sp-on,html.sp-on body{overflow:hidden}
   var t0=performance.now(),loaded=document.readyState==='complete',MIN=2100,shown=0;
   addEventListener('load',function(){loaded=true});
   setTimeout(function(){loaded=true},3200);
-  function ease(x){return 1-Math.pow(1-x,3)}
-  var fin=null,from=0,last=t0;
+  var DUR=2600;
   (function tick(now){
-    var t=now-t0,dt=Math.min(64,now-last);last=now;
-    if(fin===null){var target=ease(Math.min(1,t/MIN))*.9;shown+=(target-shown)*(1-Math.exp(-dt/120));
-      if(loaded&&t>MIN*.8){fin=now;from=shown}}
-    else{var k=Math.min(1,(now-fin)/520);shown=from+(1-from)*ease(k)}
+    shown=Math.min(1,(now-t0)/DUR);
     P.style.strokeDashoffset=(100-shown*100).toFixed(2);B.style.setProperty('--p',shown.toFixed(3));N.textContent=Math.round(shown*100);
     if(shown<1)requestAnimationFrame(tick);else setTimeout(finish,260);
   })(t0);
